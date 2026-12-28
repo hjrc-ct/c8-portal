@@ -1026,15 +1026,10 @@ Please contact administrator for assistance.
                 showNote('Sending confirmation email');
                 const payload = {
                     to: email,
-                    content: 'You are now onboarded to C8 Labs environment - GKE Cluster.<br/>'
+                    content: 'You are now onboarded to <b>Slate</b> Labs environment.<br/>'
                               + 'Browser onboarding initiated at ' + new Date().toISOString() + '<p/>'
                               + 'Your access is for a limited period only. For details, please visit the site below. If you have any questions, please contact administrator.' 
-                              + '<p><a href="https://c8-labs.makelabs.in/#access-plans" target="_blank">C8 Labs Access Plans</a></p>'
-                              + '<p>Below are user accounts associated with your Camunda 8 app components. As you complete the installation, please sign-in using these credentials.</p>'
-                              + '<p><b>Camunda Orchestration - Orchestration Admin / Operate / Tasklist</b><br/><span>demo and makelabs</span></p>'
-                              + '<p><b>Camunda Management apps - Identity / Console / Optimize</b><br/><span>demo and makelabs</span></p>'
-                              + '<p><b>Keycloak IAM</b><br/><span>admin and makelabs</span></p>'
-                              + '<p><b>Grafana</b><br/><span>admin and makelabs</span></p>'
+                              + '<p><a href="#access-plans" target="_blank">Slate Access Plans</a></p>'
                               + '<p><pre style="font-family: monospace; white-space: pre-wrap; font-size: 1.4rem; background-color: lightsteelblue; padding:10px; border-radius:4px;">'
                               + 'After completing the hands-on labs, you may wish to take the <b>Udemy Practice Exam</b>.'
                               + '<br/><br/>https://www.udemy.com/course/c8-k8s-labs/?referralCode=5A003828D762985E2DDD'
@@ -1043,7 +1038,7 @@ Please contact administrator for assistance.
                               + '<p><pre style="font-family: monospace; white-space: pre-wrap; background:#f5f5f5; padding:10px; border-radius:4px;">'
                               + escapeHtml(JSON.stringify(result.data, null, 2))
                               + '</pre></p>',
-                    subject: 'Onboarding - C8 Learning and Enablement'
+                    subject: 'Onboarding Success - Slate - Learning and Enablement'
                 };
                 fetch(urlSendMail, {
                           method: 'POST',

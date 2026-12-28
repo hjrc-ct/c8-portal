@@ -4,7 +4,7 @@ var   amountOriginal = 0;
 var   currency = 'INR';
 var   appTxnId = Math.random().toString(36).substring(2, 10) + Math.random().toString(36).substring(2, 10);
 const upiId="makelabs@sbi";
-const remarks = 'Payment for C8 Kubernetes Labs on GCP';
+const remarks = 'Payment for Slate Lab Environment';
 const pName = "RAGHAVENDRA CHARI HOTHUR JOSHI";
 const whatsappNumber = "918217538171"; // arica whatsapp handler
 const waInput = `c8k8s ${appTxnId}`;
@@ -225,14 +225,14 @@ async function verifyPayment(){
 async function sendFailureAlert(innerHTML, participantEmail, data, currentToken){
     const payload = {
         to: 'contact@makelabs.in',
-        content: 'C8 Labs environment - GKE Cluster.<br/><br/>'
+        content: 'Slate - Lab Environment<br/><br/>'
                     + '<p>' + innerHTML + '</p>'
                     + '<p>'
                     + `<br/><br/>CF API status and message<br/>${data?.status} ${data?.message}`
                     + `<br/><br/>Application Transaction ID<br/>${appTxnId}`
                     + `<br/><br/>Participant Email<br/>${participantEmail}` 
                     + '</p>',
-        subject: `Onboarding Failure - C8 Learning and Enablement - ${appTxnId}`
+        subject: `Onboarding Failure - Slate - Learning and Enablement - ${appTxnId}`
     };
     fetch(urlSendMail, {
             method: 'POST',
@@ -252,7 +252,7 @@ async function sendFailureAlert(innerHTML, participantEmail, data, currentToken)
 async function sendBankInfo(appTxnId, participantEmail, currentToken){
     const payload = {
         to: participantEmail,
-        content: 'C8 Labs environment - GKE Cluster<br/><br/>'
+        content: 'Slate - Lab Environment<br/><br/>'
                     + `
 Thank you for enrolling. Below is your reference number.<br/><br/>
 App Transaction ID<br/>
@@ -289,7 +289,7 @@ BIC: CHASUS33XXX<br/>
 Please make a payment to this bank account and proceed with next steps on the web portal.
 ` 
                     + '</p>',
-        subject: `Onboarding - USD Bank Transfer - C8 Learning and Enablement - ${appTxnId}`
+        subject: `Onboarding - USD Bank Transfer - Slate - Learning and Enablement - ${appTxnId}`
     };
     fetch(urlSendMail, {
             method: 'POST',
