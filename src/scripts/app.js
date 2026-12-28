@@ -1,7 +1,7 @@
 const initDomainName = `${window.location.origin}`;
 const prefix = 'https://';
-const domainName = initDomainName && initDomainName.indexOf(prefix) != -1  ? initDomainName.substring(prefix.length) : 'c8-labs.makelabs.in';
-// default portal is 'c8-labs.makelabs.in';
+const domainName = initDomainName && initDomainName.indexOf(prefix) != -1  ? initDomainName.substring(prefix.length) : 'slate.makelabs.in';
+// default portal is 'slate.makelabs.in';
 
 const urlOnboarding = 'https://cep-api-gw-7k5bxais.an.gateway.dev/labsOnboarding';
 const urlSendMail = 'https://cep-api-gw-7k5bxais.an.gateway.dev/sendEmail';
