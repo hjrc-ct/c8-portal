@@ -5,6 +5,7 @@ const domainName = initDomainName && initDomainName.indexOf(prefix) != -1  ? ini
 
 const urlOnboarding = 'https://cep-api-gw-7k5bxais.an.gateway.dev/labsOnboarding';
 const urlSendMail = 'https://cep-api-gw-7k5bxais.an.gateway.dev/sendEmail';
+const urlVMSession = 'https://cep-api-gw-7k5bxais.an.gateway.dev/labsSession';
 
 const k8sConfig = {
     CLUSTER_NAME: "c8-labs-sravana-ap-21",
@@ -710,6 +711,80 @@ function initializeOnboardingTurnstile() {
     }
 }
 
+function attachvmSessionOnboarding(){
+    const button = document.getElementById('vmSessionOnboarding');
+    if (!button) return;
+
+    button.disabled = false;
+    button.onclick = function() {
+        if (button.disabled) {
+            showNote('Please complete the verification first.', 5000);
+            return;
+        }
+        if (window.turnstile && !window.turnstile.getResponse()) {
+            showNote('Please complete the verification first.', 5000);
+            return;
+        }
+        invokeVMSessionOnboarding();
+    };
+}
+
+async function invokeVMSessionOnboarding(){
+
+    // Reset the service log
+    const codeBlock = document.querySelector('#copy-text-1a-2 code');
+    codeBlock.innerHTML = 'Onboarding initiated ...';
+        
+    const currentToken = await getMyAccessToken(true);
+    if (!currentToken) {
+        showNote('Unable to retrieve access token.', 9000);
+        codeBlock.innerHTML = 'Error #1: Invalid access token. Please try sign-in again. If issue persists, contact administrator.' ;
+        return;
+    }
+
+    const email = getEmailFromAccessJwt(currentToken);
+    if (!email) {
+        showNote('Unable to extract email from token.', 9000);
+        codeBlock.innerHTML = 'Error #2: Invalid access token. Please try sign-in again. If issue persists, contact administrator.' ;
+        return;
+    }
+
+    showNote('Invoke onboarding ... check the logs in 1a-1', 18000);
+
+    fetch(urlVMSession, {
+        method: 'POST',
+        headers: {
+            'Content-Type': 'application/json',
+            'x-api-key' : currentToken,
+            'Authorization': 'Bearer ' + currentToken
+        }
+    })
+        .then(response => {
+            if (!response.ok) {
+                return response.text().then(text => {
+                    throw new Error(`Slate VM Session Status ${response.status}: ${text}`);
+                });
+            }
+            return response.json().catch(() => ({ success: true }));
+        })
+        .then(result => {
+            console.log('Slate VM Session API response:', result);
+            showNote('Slate VM Session API invoked successfully. ' + result.message );
+
+            codeBlock.innerHTML = 'VM service status: ' + result.status + ' / ' + result.message
+                + '<br/>VM info ' + escapeHtml(JSON.stringify(result.data, null, 2))
+                + '<br/>';
+        })
+        .catch(error => {
+            console.error('Failed to invoke Slate Session API:', error);
+            showNote('Failed to invoke Slate Session API. See console for details.', 9000);
+
+            codeBlock.innerHTML = 'VM service status: error' 
+                                  + '<br/>' + error;
+        });        
+
+}
+
 function attachInitOnboardingButton() {
     const button = document.getElementById('initOnboarding');
     if (!button) return;
@@ -727,7 +802,9 @@ function attachInitOnboardingButton() {
             showNote('Please complete the verification first.', 5000);
             return;
         }
+        // init onboarding for the user and also send email
         sendOnboardingEmail();
+        attachvmSessionOnboarding();
     };
 
     console.log('Attached click event to onboarding button');

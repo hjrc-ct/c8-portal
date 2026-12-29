@@ -106,15 +106,17 @@
             <br/>
             <ul style="list-style: none;">
                 <li>Participant can open the Slate VM to verify access.<br/>
-                    <span aria-label="Opens in new tab" title="Opens in new tab">
-                    <a target="_blank" href="https://slate-access.makelabs.in/" rel="noopener noreferrer">Slate VM</a><sup>&nbsp;↗️</sup>
-                    </span>  
+                    <button id="vmSessionOnboarding" class="btn" disabled>Open Session with VM</button>
                     <p/>
-                    <em>Click on image to enlarge</em><br/>
-                    <img width="90px" height="64px" src="pages/img-1a-1-gcp-access.jpg"
-                            alt="GCP Console: Access to c8-labs" 
-                            style="cursor:pointer;" 
-                            onclick="if (this.requestFullscreen) { this.requestFullscreen(); } else if (this.webkitRequestFullscreen) { this.webkitRequestFullscreen(); } else if (this.msRequestFullscreen) { this.msRequestFullscreen(); }" />
+            <div class="copy-block" data-label="note 1a-2">
+                <p/>
+                Slate VM runtime logs. This section shows metadata associated with the VM.<br/>
+                <pre id="copy-text-1a-2"><code>
+                </code></pre>
+                <p/>
+                <button class="copy-btn" onclick="copyToClipboard('copy-text-1a-2', '1a-2 Copied to Clipboard!')">Copy</button>
+            </div>
+
 
 
                     <div class="highlight-summary">
