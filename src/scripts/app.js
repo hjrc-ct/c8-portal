@@ -419,6 +419,13 @@ function metadataCheck() {
                     initButton.classList.add('disabled');
                     initButton.style.background = 'green';
                     showNote('Onboarding success. You may check data in box 1a-1');
+
+                    // lets enable Open Session with VM
+                    const buttonVMSession = document.getElementById('vmSessionOnboarding');
+                    if (!buttonVMSession) return;
+
+                    buttonVMSession.disabled = false;
+                    attachvmSessionOnboarding();
                 }
                 const urlParams = new URLSearchParams(window.location.search);
                 if (parsed.namespace && 
