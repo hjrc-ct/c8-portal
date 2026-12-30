@@ -787,8 +787,8 @@ async function invokeVMSessionOnboarding(){
 
             // open a new tab with session url: result.data.sessionUrl
             if (result && result.data && result.data.sessionUrl) {
-                const tab = window.open('about:blank', '_blank');
-                if (tab) tab.location.href = result.data.sessionUrl;            
+                const tab = window.open(result.data.sessionUrl, '_blank', 'noopener,noreferrer');
+                
             }
         })
         .catch(error => {
