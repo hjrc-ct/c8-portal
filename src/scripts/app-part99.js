@@ -329,7 +329,7 @@ async function showPaymentSummary(defaultCurrency = 'INR') {
     await setPaymentCurrency(selectedCurrency);
     paymentRoot.style.display = 'none';
 
-    selectedRadio.disabled = true; // show only INR for first release
+    if (selectedRadio) selectedRadio.disabled = true; // show only INR for first release
 
     const element = document.getElementById('payment-start');
     if (!element) return;
