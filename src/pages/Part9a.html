@@ -17,6 +17,10 @@
                 <p/>
                 Q. Install tools common for the CKA lab environment.<br/>
                 <br/>
+                !!! Important: Use Chrome or Edge browser for this step. Safari does not handle copy-paste properly.
+                <br/>
+                If you wish to use Safari browser, then use the command Ctrl + Cmd + Shift to open the context menu and paste the content. It's a bit tricky with Safari.
+                <p/>
                 Click on <code>Copy</code> button (see below) to help with easy copy-paste.
                 <br/>
                 Launch a new VM session. Open a new Terminal window and paste the content.
@@ -45,16 +49,24 @@ sudo snap install multipass
 # sudo multipass set local.driver=libvirt
 
 echo "=== 4. Installing kubectl & kubeadm (Official Kubernetes v1.32 Repo) ==="
+PROTO="https://"
+K8S_HOST="pkgs.k8s.io"
+K8S_PATH="core:/stable:/v1.32/deb"
+K8S_URL="${PROTO}${K8S_HOST}/${K8S_PATH}"
+
 sudo mkdir -p -m 755 /etc/apt/keyrings
-curl -fsSL https://k8s.io | sudo gpg --dearmor --yes -o /etc/apt/keyrings/kubernetes-apt-keyring.gpg
-echo 'deb [signed-by=/etc/apt/keyrings/kubernetes-apt-keyring.gpg] https://k8s.io /' | sudo tee /etc/apt/sources.list.d/kubernetes.list
+curl -fsSL "${K8S_URL}/Release.key" | sudo gpg --dearmor --yes -o /etc/apt/keyrings/kubernetes-apt-keyring.gpg
+echo "deb [signed-by=/etc/apt/keyrings/kubernetes-apt-keyring.gpg] ${K8S_URL}/ /" | sudo tee /etc/apt/sources.list.d/kubernetes.list
 
 sudo apt-get update -y
 sudo apt-get install -y kubelet kubeadm kubectl
 sudo apt-mark hold kubelet kubeadm kubectl
 
 echo "=== 5. Installing Helm ==="
-curl -fsSL https://githubusercontent.com | bash
+HELM_SUB="raw."
+HELM_HOST="githubusercontent.com"
+HELM_PATH="helm/helm/main/scripts/get-helm-3"
+curl -fsSL "${PROTO}${HELM_SUB}${HELM_HOST}/${HELM_PATH}" | bash
 
 echo "=== 6. Verifying Installations ==="
 echo "--- KVM Check ---"
