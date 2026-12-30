@@ -48,11 +48,11 @@ function getPaymentCurrency() { return currency == 'INR' ? '₹' : '$'; }
 async function setPaymentCurrency(c) {
     currency = (c === 'USD' ? 'USD' : 'INR');
     if (currency === 'INR') {
-        amount = 2999;
-        amountOriginal = 8999;
+        amount = 499;
+        amountOriginal = 499;
     } else {
-        amount = 29;
-        amountOriginal = 89;
+        amount = 5;
+        amountOriginal = 5;
     }
     return currency;
 }
@@ -329,6 +329,8 @@ async function showPaymentSummary(defaultCurrency = 'INR') {
     await setPaymentCurrency(selectedCurrency);
     paymentRoot.style.display = 'none';
 
+    selectedRadio.disabled = true; // show only INR for first release
+
     const element = document.getElementById('payment-start');
     if (!element) return;
 
@@ -488,7 +490,7 @@ font-size: 0.8rem;
         <label class="payment-currency-option"><input type="radio" name="paymentCurrency" value="USD" ${defaultCurrency === 'USD' ? 'checked' : ''} /> USD</label>
     </div>
 
-    <h1>${currencySymbol} <del>${amountOriginal}</del> ${upiAmount}</h1>
+    <h1>${currencySymbol} ${upiAmount}</h1>
 
     <p>
         <span class="payment-sub-heading">App Transaction Id</span>
