@@ -9,32 +9,75 @@
     <main id="page-start">
         <h2>Lab Exercise #a</h2>
         <p>
-            Let's solve some things to better understand the Camunda 8 platform.
+            Let's do some work on the VM.
             <br/>
         </p>
         <section>
             <div class="copy-block" data-label="lab 9a-1">
                 <p/>
-                Q. Lets create a new JWT access token.<br/>
+                Q. Install tools common for the CKA lab environment.<br/>
                 <pre id="copy-text-9a-1"><code>
-export UNAMESPACE={{UNAMESPACE}}
+grep -cwE 'vmx|svm' /proc/cpuinfo
 <br/>
-curl -X POST "https://${UNAMESPACE}.makelabs.in/auth/realms/camunda-platform/protocol/openid-connect/token" \
-  -H "Content-Type: application/x-www-form-urlencoded" \
-  -d "grant_type=client_credentials" \
-  -d "client_id=zeebe" \
-  -d "client_secret=pwd-here"
+cat << 'EOF' > install_k8s_lab_tools.sh
+#!/usr/bin/env bash
+set -euo pipefail
+
+echo "=== 1. Updating system and installing prerequisites ==="
+sudo apt-get update -y
+sudo apt-get install -y apt-transport-https ca-certificates curl gpg software-properties-common cpu-checker
+
+echo "=== 2. Installing KVM & libvirt ==="
+sudo apt-get install -y qemu-kvm libvirt-daemon-system libvirt-clients bridge-utils virtinst
+sudo systemctl enable --now libvirtd
+sudo usermod -aG libvirt,kvm "$USER"
+
+echo "=== 3. Installing Multipass (via Snap) ==="
+sudo snap install multipass
+# Optional: Configure Multipass to use libvirt driver instead of default QEMU if desired
+# sudo multipass set local.driver=libvirt
+
+echo "=== 4. Installing kubectl & kubeadm (Official Kubernetes v1.32 Repo) ==="
+sudo mkdir -p -m 755 /etc/apt/keyrings
+curl -fsSL https://k8s.io | sudo gpg --dearmor --yes -o /etc/apt/keyrings/kubernetes-apt-keyring.gpg
+echo 'deb [signed-by=/etc/apt/keyrings/kubernetes-apt-keyring.gpg] https://k8s.io /' | sudo tee /etc/apt/sources.list.d/kubernetes.list
+
+sudo apt-get update -y
+sudo apt-get install -y kubelet kubeadm kubectl
+sudo apt-mark hold kubelet kubeadm kubectl
+
+echo "=== 5. Installing Helm ==="
+curl -fsSL https://githubusercontent.com | bash
+
+echo "=== 6. Verifying Installations ==="
+echo "--- KVM Check ---"
+kvm-ok || true
+echo "--- Libvirtd Status ---"
+systemctl is-active libvirtd
+echo "--- Multipass Version ---"
+multipass version
+echo "--- kubectl Version ---"
+kubectl version --client
+echo "--- kubeadm Version ---"
+kubeadm version -o short
+echo "--- Helm Version ---"
+helm version --short
+
+echo "================================================================="
+echo "Setup complete! Log out and log back in (or run 'newgrp libvirt')"
+echo "so your user group permissions for KVM/libvirt take effect."
+echo "================================================================="
+EOF
+
+chmod +x install_k8s_lab_tools.sh
+./install_k8s_lab_tools.sh
                 </code></pre>
                 <p/>
                 <button class="copy-btn" onclick="copyToClipboard('copy-text-9a-1', '9a-1 Copied to Clipboard!')">Copy</button>
                 <p/>
                 <p>
-                    !!! Note: If you see an error instead of access token, then perhaps you can debug to see what could be the mistake.
-                    <br/><br/><b>Hint: Sign In to Keycloak Admin Console</b> and check the list of Clients configured. Can you see the mismatch?
+                    Create this shell script file on the VM. Run the script to install the common tools.
                 </p>
-                View the token using jwt.io website.
-                <br/>Can you identify the subject (sub) claim in the token?
-                <br/>Specifically, where is this (sub) value coming from?
                 <p/>
                 <span class="answer-toggle-switch">
                     <label class="switch">
@@ -45,141 +88,16 @@ curl -X POST "https://${UNAMESPACE}.makelabs.in/auth/realms/camunda-platform/pro
                 </span>
                 <div class="answer-text" hidden>
                     <strong>Answer:</strong>
-                    The subject (`sub`) claim comes from the service account or client credential used to request the token. In this case, the token is generated for the `zeebe` client, so the subject reflects the authenticated client identity.
+                    You can check the utilities post installation.
                     <br/>
-                    In short, the "sub" value comes from the corresponding database record "id" attribute.
-                    <br/>
-<pre>
-
-# !!! Important: Connecting to terminal session is only allowed during Live or In-Person sessions.
-#
-#
-# Open new terminal session with postGRE sql pod and run below commands.
-#
-# Connect to the Database
-psql -U bn_keycloak -d bitnami_keycloak
-# Use the password from the K8S Secrets
-# Run the sql query
-SELECT * FROM public.user_entity WHERE id = 'value-of-sub-from-token';
-</pre>
                 </div>
             </div>
             
-            <p><hr/></p>
-
-            <div class="copy-block" data-label="lab 9a-2">
-                <p/>
-                Q. In the helm install step for Camunda, the release number is sent as a parameter (Example: 12.4.0 or 14.4.1). <br/>
-                <pre id="copy-text-9a-2"><code>
-                </code></pre>
-                <p/>
-                <button class="copy-btn" onclick="copyToClipboard('copy-text-9a-2', '9a-2 Copied to Clipboard!')">Copy</button>
-                <p/>
-In real-life scenario, if you are given an existing Kubernetes environment, how would you find out the Camunda release number?
-<br/>Hint: Use Headlamp Dashboard or Project Lens UI app to look for the deployed helm charts (ConfigMap).
-<br/><br/>
-                <span class="answer-toggle-switch">
-                    <label class="switch">
-                        <input type="checkbox" onchange="toggleAnswer(this)">
-                        <span class="switch-slider"></span>
-                        <span class="switch-label">Show Answer</span>
-                    </label>
-                </span>
-                <div class="answer-text" hidden>
-                    <strong>Answer:</strong>
-                    The app installation metadata is stored in a config map entry.<br/>
-                    See below screen shot.<br/>
-                    <em>Click on image to enlarge</em><br/>
-                    <img width="90px" height="64px" src="pages/img-9a-2-camunda-info.jpg"
-                            alt="Camunda app info" 
-                            style="cursor:pointer;" 
-                            onclick="if (this.requestFullscreen) { this.requestFullscreen(); } else if (this.webkitRequestFullscreen) { this.webkitRequestFullscreen(); } else if (this.msRequestFullscreen) { this.msRequestFullscreen(); }" />
-                </div>
-            </div>
-            
-            <p><hr/></p>
-
-            <div class="copy-block" data-label="lab 9a-3">
-                <p/>
-                Q. Assume that a Deployment component (say Connectors) is deleted from the runtime. <br/>
-                <pre id="copy-text-9a-3"><code>
-                </code></pre>
-                <p/>
-                <button class="copy-btn" onclick="copyToClipboard('copy-text-9a-3', '9a-3 Copied to Clipboard!')">Copy</button>
-                <p/>
-How do you re-deploy the missing "Connectors" component?
-<br/><br/>Hint: Run this step <code>Camunda 5-3</code> again, but with "helm upgrade" (instead of "helm insall").
-<br/>
-            </div>
-            
-            <p><hr/></p>
-
-            <div class="copy-block" data-label="lab 9a-4">
-                <p/>
-                Q. The elasticsearch pod running in your respective namespace, is it running on http plaintext port or tls? <br/>
-                <pre id="copy-text-9a-4"><code>
-                </code></pre>
-                <p/>
-                <button class="copy-btn" onclick="copyToClipboard('copy-text-9a-4', '9a-4 Copied to Clipboard!')">Copy</button>
-                <p/>
-Hint: Use kubectl or Headlamp Dashboard or Project Lens UI app.
-<br/>
-<br/>
-            </div>
-            
-            <p><hr/></p>
-
-            <div class="copy-block" data-label="lab 9a-5">
-                <p/>
-                Q. In lab 9a-1, while looking at Keycloak Admin Console, you may have noticed two realm configurations. One of them is for <code>camunda-platform</code>. <br/>
-                   <br/>Who created (i.e., which step / component) the realm <code>camunda-platform</code>? (taking into account all the steps you executed so far)
-                <pre id="copy-text-9a-5"><code>
-                </code></pre>
-                <p/>
-                <button class="copy-btn" onclick="copyToClipboard('copy-text-9a-5', '9a-5 Copied to Clipboard!')">Copy</button>
-                <p/>
-Hint: Have you noticed any pattern when the pods are starting? Read a bit on Camunda Docs to understand the component dependency.
-<br/>
-<br/>
-            </div>
-            
-            <p><hr/></p>
-
-            <div class="copy-block" data-label="lab 9a-6">
-                <p/>
-                Q. If you sign-in to Management Identity from Landing Page (/identity), you may have trouble getting in. Can you debug this error? <br/>
-                <pre id="copy-text-9a-6"><code>
-kubectl annotate ingress \
-  ${UNAMESPACE}-ingress \
-  -n ${UNAMESPACE} \
-  nginx.ingress.kubernetes.io/proxy-buffer-size="128k" \
-  --overwrite
-
-kubectl annotate ingress \
-  ${UNAMESPACE}-ingress-keycloak \
-  -n ${UNAMESPACE} \
-  nginx.ingress.kubernetes.io/proxy-buffer-size="128k" \
-  --overwrite
-
-kubectl describe ingress ${UNAMESPACE}-camunda-platform-grpc -n ${UNAMESPACE}
-
-kubectl describe ingress ${UNAMESPACE}-ingress -n ${UNAMESPACE}
-
-kubectl describe ingress ${UNAMESPACE}-ingress-keycloak -n ${UNAMESPACE}
-
-                </code></pre>
-                <p/>
-                <button class="copy-btn" onclick="copyToClipboard('copy-text-9a-6', '9a-6 Copied to Clipboard!')">Copy</button>
-                <p/>
-<br/>
-<br/>
-            </div>
-
             <p><hr/></p>
 
         </section>
         <hr/>
-        <p><a class="next-page-marker" onclick="loadCoursePart('9b', 'page-start');">Next: Lab Exercise #b Connector & Grafana</a></p>
+        <p><a class="next-page-marker" onclick="loadCoursePart('0', 'page-start');">That's it! Lets return to main page.</a></p>
         <hr/>
     </main>
     <script>

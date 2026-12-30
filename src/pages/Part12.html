@@ -13,138 +13,46 @@
         </p>
 
         <span>
-            <a href="#Kubernetes">Kubernetes</a>
             &nbsp;&nbsp;||&nbsp;&nbsp;
-            <a href="#Certificates">Certificates</a>
+            <a href="#slate-labs-portal">Slate Portal & VM Access</a>
             &nbsp;&nbsp;||&nbsp;&nbsp;
-            <a href="#C8-labs-portal">C8-labs Portal & Lab Access</a>
         </span>
 
-        <section id="C8-labs-portal">
+        <section id="slate-labs-portal">
             <div class="code-block">
                 <p/>
-                <h3>About C8-labs Portal & Lab Access</h3>
+                <h3>About Slate Portal & VM Access</h3>
                 <ul>
                     <li>
                         <b>
-                            How do I check my current user session with Kubernetes cluster is valid?
+                            I closed the "browser tab with the VM session". how do i launch again?
                         </b>
                         <p>
                             <ul style="list-style: none;">
-                            <li>Sign-in to c8-labs portal</li>
-                            <li>Visit the left-side navigation link: <code>Onboarding</code></li>
+                            <li>Go to Onboarding section.</li>
+                            <li>Check if the VM metadata with session URL is still available in <code>note 1a-2</code>.</li>
                             <li>
-                                If you see the text block populated with metadata, it means your current browser session is tied to a listed namespace on kubernetes cluster.
-                                If you see empty text block, you can begin onboarding again by clicking on the <code>Start Onboarding</code> button. 
-                                This will attach namespace to your browser session.
+                                    If session URL is present, you can copy-paste the URL in a new browser tab.
                             </li>
                             <li>
-                                Open Google Cloud Shell terminal and run this command:
-                                <br/>
-                                Make sure you are in the <code>c8-labs</code> project in GCP console.
-                                <br/>
-                                <code>gcloud container clusters get-credentials {{CLUSTER_NAME}} --region {{REGION}} --project c8-labs</code>
-                                <br/><br/>
-                                <code>kubectl describe namespace {{UNAMESPACE}}</code>
-                                <br/>
-                                Expected result: <b>Status:       Active</b>
+                                    If not, click on the button <code>Open Session with VM</code> to start a new session.
                             </li>
                             <li>
-                                <i>Note that your access is valid only for your assigned lab access time window.</i>
+                                <i>Note: Creating a new session automatically invalidates an earlier session.</i>
                             </li>
                             </ul>
                         </p>
                         <p/>
                     </li>
 
-             <li>
-                        <b>
-                            I wish to restart the C8 installation - by recreating the namespace. How to go about this?
-                        </b>
-                        <p>
-                            We do not allow recreating namespace during the lab access window.
-                            However, if you are stuck due to an issue, please connect with us on Microsoft Teams or WhatsApp.
-                            If possible, send a request with evidence screenshot and issue summary.
-                            Our backend team will review and assist you.
-                            <br/>Having said that, here are the steps to recreate the namespace and restart the installation.
-                            <br/>
-                            To restart the installation steps, you need to perform reset at two places.
-                            <ul>
-                                <li>Delete namespace in kubernetes cluster (Executed by backend team)</li>
-                                <li>Clear cache in your C8-portal browser (Executed by user)</li>
-                            </ul>
-                            <ul style="list-style: none;">
-                            <li>Sign-in to c8-labs portal</li>
-                            <li>Visit the left-side navigation link: <code>Logout (or Before you leave)</code>. The steps are also outlined here on this page.</li>
-                            <li>
-                                Open Google Cloud Shell terminal and run below command(s):<br/>
-                                <code>gcloud container clusters get-credentials {{CLUSTER_NAME}} --region {{REGION}} --project c8-labs</code>
-                                <br/><br/>
-                                <code>kubectl delete namespace {{UNAMESPACE}}</code>
-                                <br/>
-                                <span class="alert-icon" role="img" aria-label="Important" style="margin-right:8px;">⚠️</span>
-                                Caution: Delete permission may not be delegated to your account. Please contact administrator about deleting the namespace (through the backend).
-                                <br/><br/>
-                                Click on Clear Cache link to remove metadata from your browser session.<br/>
-                                You can now go to Home page and start again. When you reach Onboarding section, the <code>Start Onboarding</code> button should be available.
-                            </li>
-                            </ul>
-                        </p>
-                        <p/>
-                    </li>
                     <li>
                         <b>
-                            I wish to restart the C8 installation only - retaining other configurations so far. How to go about this?
+                            How many VM sessions can I open simulataneously?
                         </b>
                         <p>
-                            To restart the Camunda installation alone, you need to uninstall Camunda.
+                            You can only have one active VM session (per user) at any given time.
                             <ul style="list-style: none;">
-                            <li>Sign-in to c8-labs portal</li>
-                            <li>Visit the left-side navigation link: <code>Camunda</code>. The steps are also outlined here on this page.</li>
-                            <li>
-                                Open Google Cloud Shell terminal and run below command(s):<br/>
-                                <code>gcloud container clusters get-credentials {{CLUSTER_NAME}} --region {{REGION}} --project c8-labs</code>
-                                <br/>
-                                <code>helm uninstall {{UNAMESPACE}} --namespace {{UNAMESPACE}}</code>
-                                <br/>
-                                <span class="alert-icon" role="img" aria-label="Important" style="margin-right:8px;">⚠️</span>
-                                Caution: Wait until all the Pods are dissolved, storage released, etc as it may take a minute or so.
-                                <br/><br/>
-                                You can now go to Camunda section and run the step <code>Helm install camunda-platform</code> again.
-                            </li>
-                            </ul>
-                        </p>
-                    </li>
-
-                    <!-- another faq item -->
-                    <li>
-                        <b>
-                            What sort of <i>automated emails</i> will user be receiving during the lab access window?
-                        </b>
-                        <p>
-                            The system sends two types of automated emails during the lab access window.
-                            <ul style="list-style: none;">
-                            <li>
-                                Onboarding email with subject <i>CEP - Onboarding - C8 Learning and Enablement</i>.
-                                <br/>
-                                -&nbsp;This email is sent once the user clicks on <code>Start Onboarding</code> button and the onboarding process is successful.
-                            </li>
-                            <li>
-                                Lab Usage Report with subject <i>CEP - GKE Lab Usage Report for $NAMESPACE</i>.
-                                <br/>
-                                -&nbsp;This email is sent after you completed the Onboarding (email format shown above).
-                                <br/>
-                                -&nbsp;For <b>Free Tier access</b>, you will see an email every two hours. So expect 3 emails (max: 4) during your lab access window.
-                                <br/>
-                                -&nbsp;For <b>Premium Tier access</b>, you will see an email every six hours, i.e., a maximum of 4 emails each day. Given the lab access window is 48 hours, you will see 8 emails (max: 9) overall.
-                                <br/>
-                                -&nbsp;Our intention is to provide you with a snapshot of your lab usage and resource consumption.
-                                <br/>
-                                -&nbsp;Emails are delivered from <b>contact-at-makelabs.in</b>. Please be cautious of any other email addresses claiming to be from us. If you have any doubts, please contact us on MS Teams or WhatsApp.
-                                <br/>
-                                -&nbsp;We value your privacy. We do not send any unsolicited emails. The only emails you will receive are the two types mentioned above.
-
-                            </li>
+                            <li>If you keep a VM session open and try to create another session by clicking <code>Open Session with VM</code>, the system will start a new session but invalidates previous session.</li>
                             </ul>
                         </p>
                         <p/>
@@ -170,145 +78,7 @@
                 </ul>
             </div>
         </section>
-        
-        <p/>
         <hr/>
-
-        <section id="Certificates">
-            <div class="code-block">
-                <p/>
-                <h3>Certificate related</h3>
-                <ul>
-                    <li>
-                        <b>
-                            How to compare if a given pem certificate is associated with a URL endpoint?
-                        </b>
-                        <p/>
-                        Run the two commands below and see if the hash generated match.
-                        <p/>
-                        <code>
-                            openssl x509 -in cert.pem -pubkey -noout | openssl md5
-                        </code>
-                        <p/>
-                        <code>
-                            openssl s_client -connect {{UNAMESPACE}}.makelabs.in:443 -showcerts </dev/null 2>/dev/null | openssl x509 -pubkey -noout | openssl md5
-                        </code>
-                    </li>
-
-                    <li>
-                        <b>
-                            I have a secret that contains JKS. How to get it to local file system?
-                        </b>
-                        <p/>
-                        <code>
-kubectl get secret elastic-jks -n {{UNAMESPACE}}  -o jsonpath='{.data.externaldb\.jks}' | base64 --decode > my-local-keystore.jks
-                        </code>
-                        <p/>
-
-                    </li>
-
-                    <li>
-                        <b>
-                            How to list certificates in a given JKS?
-                        </b>
-                        <p/>
-                        <code>
-keytool -list -v -keystore my-local-keystore.jks -storepass keystore-password-here
-                        </code>                        
-                        <p/>
-
-                    </li>
-
-                    <li>
-                        <b>How to get certificates for a given endpoint?</b>
-                        <p/>
-                        <code>
-                        openssl s_client -connect cep_api_config_gw_an_gateway_dev:443 -showcerts
-                        </code>
-                    </li>
-                </ul>
-                </ul>
-
-                <p/>
-            </div>
-        </section>
-        <p/><hr/>
-        <section id="Kubernetes">
-            <div class="code-block">
-                <p/>
-                <h3>Kubernetes related</h3>
-                <ul>
-                    <li>
-                        <b>
-                            How to view the logs associated with Pod(s)?
-                        </b>
-                        <p>
-                            View the last 100 lines or continue to tail logs.
-                        </p>
-
-<code>kubectl get pods -n ${UNAMESPACE}</code>
-<br/>
-<code>
-kubectl logs -n ${UNAMESPACE} ${UNAMESPACE}-keycloak-0
-</code>
-<br/>
-<code>
-kubectl logs -n ${UNAMESPACE} ${UNAMESPACE}-keycloak-0 -f
-</code>
-<br/>
-                        <p/>
-                    </li>
-                    <li>
-                        <b>
-                            How to check the status of Ingress object?
-                        </b>
-                        <p/>
-<code>
-kubectl describe ingress ${UNAMESPACE}-ingress-keycloak -n ${UNAMESPACE}
-</code>
-<br/>
-<code>
-kubectl describe ingress ${UNAMESPACE}-ingress -n ${UNAMESPACE}
-</code>
-<br/>
-<code>
-kubectl describe ingress ${UNAMESPACE}-zeebe-gateway-http  -n ${UNAMESPACE}
-</code>
-<br/>
-                        <p/>
-This shows:<br/>
-&nbsp;&nbsp;Hostnames<br/>
-&nbsp;&nbsp;Paths<br/>
-&nbsp;&nbsp;Backend services<br/>
-&nbsp;&nbsp;Events (errors, provisioning issues)<br/>
-&nbsp;&nbsp;Assigned IP/Load Balancer<br/>
-                        <p/>
-                    </li>
-
-                    <!-- open terminal session -->
-                    <li>
-                        <b>
-                            How to open a terminal session with a running pod?
-                        </b>
-                        <p>
-<code>
-kubectl get pods -n ${UNAMESPACE}
-</code>
-<br/>
-<code>
-kubectl exec -it -n ${UNAMESPACE} pod-name-here -- /bin/bash
-</code>
-<br/>
-Get list of pods in your namespace. <br/>
-Copy the pod name and use the second command to create a session.
-<br/>
-                        <p/>
-                    </li>
-                </ul>
-            </div>
-        </section>
-        <p/><hr/>
-
     </main>
     <script src="../scripts/app.js"></script>
 </body>

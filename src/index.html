@@ -259,20 +259,19 @@ Practice in a dedicated, pre-configured multi-node Kubernetes environment on rea
                         // '<div class="header-scroll">' +
                         // '<div class="header-button-list">' +
                             '<a id="header_home" onclick="window.location.href = window.location.pathname;">Home</a>' +
-                            '<a id="header_lab_environment" onclick="loadCoursePart(2, true);">Lab Environment</a>' +
                             /* add videos menu here - starts */
                             `
                                 <div class="video-menu">
                                     <button id="video-menu-toggle" class="video-menu-toggle" type="button" aria-expanded="false" aria-controls="video-menu-panel">
-                                        <span>Videos</span>
+                                        <span>Goto</span>
                                         <span class="video-caret">▾</span>
                                     </button>
                                     <div id="video-menu-panel" class="video-menu-panel" hidden>
                                         <a href="#" onclick="loadCoursePart('1a', 'page-start'); return false;">
-                                            (a) Onboarding
+                                            Onboarding
                                         </a>
-                                        <a href="#" onclick="loadCoursePart(2, 'page-start'); return false;">
-                                            (b) My Lab Environment
+                                        <a href="#" onclick="loadCoursePart('9a', 'page-start'); return false;">
+                                            Lab Exercise
                                         </a>
                                     </div>
                                 </div>
@@ -280,8 +279,7 @@ Practice in a dedicated, pre-configured multi-node Kubernetes environment on rea
                             /* add videos menu here - ends.  */
                             '<a id="header_support" onclick="loadCoursePart(11, true);">Support</a>' +
                             '<a id="header_faq" onclick="loadCoursePart(12, true);">FAQ</a>' +
-                            '<a id="header_contact" onclick="loadCoursePart(0, true);">Contact</a>' +                            
-                            '<button id="ask-ai-open" class="quick-link-pill-top-cta-teritary" type="button">Ask AI</button>' +
+                            '<a id="header_contact" onclick="loadCoursePart(0, true);">Contact</a>' +
                             (hasAccessV2 
                                 ? '<button id="logout" class="request-access-btn" type="button" onclick="signOutAndRedirect()"><i class="fa-solid fa-right-from-bracket">&nbsp;</i>Sign Out</button>' 
                                 : '<button id="request-access-btn" class="request-access-btn" type="button"><i class="fa-solid fa-right-to-bracket">&nbsp;</i>Sign In</button>'
