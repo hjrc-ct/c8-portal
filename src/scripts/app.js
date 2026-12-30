@@ -418,7 +418,7 @@ function metadataCheck() {
                     initButton.textContent = 'Onboarding Complete!';
                     initButton.classList.add('disabled');
                     initButton.style.background = 'green';
-                    showNote('Onboarding success. You may check data in box 1a-1');
+                    showNote('Onboarding success. Proceed to start a VM session.', 4000);
 
                     // lets enable Open Session with VM
                     const buttonVMSession = document.getElementById('vmSessionOnboarding');
@@ -740,7 +740,7 @@ async function invokeVMSessionOnboarding(){
 
     // Reset the service log
     const codeBlock = document.querySelector('#copy-text-1a-2 code');
-    codeBlock.innerHTML = 'Onboarding initiated ...';
+    codeBlock.innerHTML = 'Starting new VM session ...';
         
     const currentToken = await getMyAccessToken(true);
     if (!currentToken) {
@@ -776,11 +776,20 @@ async function invokeVMSessionOnboarding(){
         })
         .then(result => {
             console.log('Slate VM Session API response:', result);
-            showNote('Slate VM Session API invoked successfully. ' + result.message );
+            showNote('Slate VM Session API invoked successfully. Opens new tab with VM session.', 4000 );
 
             codeBlock.innerHTML = 'VM service status: ' + result.status + ' / ' + result.message
                 + '<br/>VM info ' + escapeHtml(JSON.stringify(result.data, null, 2))
-                + '<br/>';
+                + '<br/>'
+                + 'Note: A new browser tab opens with a VM session. If you dont see it, copy-and-paste the session URL in a new tab.'
+                + '<br/>' + '<i>When your work is complete, make sure to Log Out of VM session. The VM remains intact until access window.</i>'
+                + '<br/>' + 'In the VM session window -> Top right menu -> Click Log Out (and close the browser tab) ';
+
+            // open a new tab with session url: result.data.sessionUrl
+            if (result && result.data && result.data.sessionUrl) {
+                const tab = window.open('about:blank', '_blank');
+                if (tab) tab.location.href = result.data.sessionUrl;            
+            }
         })
         .catch(error => {
             console.error('Failed to invoke Slate Session API:', error);
