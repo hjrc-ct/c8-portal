@@ -758,7 +758,7 @@ async function invokeVMSessionOnboarding(){
         return;
     }
 
-    showNote('Invoke onboarding ... check the logs in 1a-1', 18000);
+    showNote('Invoke onboarding ... check the logs in 1a-2', 18000);
 
     fetch(urlVMSession, {
         method: 'POST',
@@ -783,8 +783,12 @@ async function invokeVMSessionOnboarding(){
             codeBlock.innerHTML = 'VM service status: ' + result.status + ' / ' + result.message
                 + '<br/>VM info ' + escapeHtml(JSON.stringify(result.data, null, 2))
                 + '<br/>'
-                + 'Note: A new browser tab opens with a VM session. If you dont see it, copy-and-paste the session URL in a new tab.'
-                + '<br/>' + '<i>When your work is complete, make sure to Log Out of VM session. The VM remains intact until access window.</i>'
+                + 'Note:'
+                + '<br/>'
+                + 'Please allow one-to-two minutes for the VM to start.'
+                + '<br/>'
+                + 'A new browser tab opens with a VM session. If you dont see it (example - popup blocking), copy-and-paste the session URL in a new tab.'
+                + '<br/>' + '<i>When your work is complete, make sure to Log Out of VM session. The VM remains intact until the applicable access window.</i>'
                 + '<br/>' + 'In the VM session window -> Top right menu -> Click Log Out (and close the browser tab) ';
 
             // open a new tab with session url: result.data.sessionUrl
