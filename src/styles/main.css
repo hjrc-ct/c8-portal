@@ -919,6 +919,64 @@ section small {
     margin-bottom: 6px;
 }
 
+.success-callout {
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+    margin: 16px 0;
+    padding: 14px 16px;
+    border: 1px solid #a7d7bd;
+    border-left: 5px solid #25855a;
+    border-radius: 8px;
+    background: #edf8f1;
+    color: #1f5138;
+    box-shadow: 0 2px 8px rgba(37, 133, 90, 0.08);
+}
+
+.success-callout-icon {
+    flex: 0 0 auto;
+    font-size: 1.35rem;
+    line-height: 1.2;
+}
+
+.success-callout strong {
+    display: block;
+    margin-bottom: 3px;
+}
+
+.success-callout p {
+    margin: 0;
+}
+
+.warning-callout {
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+    margin: 16px 0;
+    padding: 14px 16px;
+    border: 1px solid #e4b85c;
+    border-left: 5px solid #c47c00;
+    border-radius: 8px;
+    background: #fff8e1;
+    color: #694800;
+    box-shadow: 0 2px 8px rgba(196, 124, 0, 0.08);
+}
+
+.warning-callout-icon {
+    flex: 0 0 auto;
+    color: #a85b00;
+    font-size: 1.35rem;
+    line-height: 1.2;
+}
+
+.warning-callout strong {
+    color: #593a00;
+}
+
+.warning-callout p {
+    margin: 3px 0 0;
+}
+
 footer {
     position: relative;
     bottom: 0;

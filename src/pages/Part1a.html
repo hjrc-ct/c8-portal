@@ -11,12 +11,29 @@
         <section id="usage-policy">
             <p>
                 Let's begin the onboarding process.
-                <br/><br/>
-                CAUTION: Click on this button below once to initialise and load the metadata assigned to your user account.
-                Once loaded, it is valid until the end of the access window.
-                If you see any error, please contact administrator.
-                <br/>
             </p>
+            <div class="warning-callout" role="alert">
+                <span class="warning-callout-icon" aria-hidden="true">&#9888;</span>
+                <div>
+                    <strong>Important</strong>
+                    <p>
+                        Click <code>Start Onboarding</code> to begin. This initializes and loads the metadata assigned to your account.
+                        <br/>
+                        Once loaded, it is valid until the end of the access window.
+                        <br/>
+                        If an error occurs, contact the administrator.
+                    </p>
+                </div>
+            </div>
+
+            <div class="success-callout" role="status">
+                <span class="success-callout-icon" aria-hidden="true">&#9993;</span>
+                <div>
+                    <strong>Confirmation email</strong>
+                    <p>A confirmation email will be sent to your registered email address after successful onboarding.</p>
+                </div>
+            </div>
+
             <p>
                 <b>Usage Policy:&nbsp;</b>
                 <code>Slate</code> provides temporary access to cloud resources for hands-on learning. 
@@ -36,35 +53,27 @@
                 <button class="copy-btn" onclick="copyToClipboard('copy-text-1a-1', '1a-1 Copied to Clipboard!')">Copy</button>
             </div>
 
-            <p/>
-            <b>
-                <p>
-                    !!! Note: You also receive an email confirming the successful onboarding.
-                </p>
-            </b>
-            <br/>
-            <ul style="list-style: none;">
-                <li>Participant can open the Slate VM to verify access.<br/>
-                    <button id="vmSessionOnboarding" class="btn" disabled>Open Session with VM</button>
+            <p>
+                Participant can open a new session with the assigned Slate VM.<br/>
+                <button id="vmSessionOnboarding" class="btn" disabled>Open Session with VM</button>
+                <p/>
+                <div class="copy-block" data-label="note 1a-2">
                     <p/>
-            <div class="copy-block" data-label="note 1a-2">
-                <p/>
-                Slate VM runtime logs. This section shows metadata associated with the VM.<br/>
-                <pre id="copy-text-1a-2"><code>
-                </code></pre>
-                <p/>
-                <button class="copy-btn" onclick="copyToClipboard('copy-text-1a-2', '1a-2 Copied to Clipboard!')">Copy</button>
-            </div>
+                    Slate VM runtime logs. This section shows metadata associated with the VM.<br/>
+                    <pre id="copy-text-1a-2"><code>
+                    </code></pre>
+                    <p/>
+                    <button class="copy-btn" onclick="copyToClipboard('copy-text-1a-2', '1a-2 Copied to Clipboard!')">Copy</button>
+                </div>
 
                     <div class="highlight-summary">
 <strong>Limited Cloud Access</strong>
 <br/><br/>
-As a <code>Slate</code> participant, you are granted only the permissions required for your hands-on lab activities.
+As a <code>Slate</code> participant, you are granted only the necessary permissions required for your hands-on lab activities.
 <br/><br/>
 If you have any questions, please contact the administrator.
                     </div>
-                </li>
-            </ul>            
+                </p>
         </section>
 
         <hr/>

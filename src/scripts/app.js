@@ -13,6 +13,8 @@ const k8sConfig = {
     PROJECT_ID: "c8-labs"
 };
 
+const MSG_CF_VERIFY = 'Please complete the Cloudflare verification before continuing.';
+
 const header = document.createElement('header');
 header.innerHTML = `
 `;
@@ -695,7 +697,7 @@ function initializeOnboardingTurnstile() {
             'error-callback': function() {     
                 button.disabled = true;
                 button.classList.add('disabled');
-                status.textContent = 'Verification failed. Please refresh and try again.';
+                status.textContent = 'Verification incomplete. Please refresh and try again.';
                 status.classList.remove('success');
             },
             'expired-callback': function() {
@@ -725,11 +727,11 @@ function attachvmSessionOnboarding(){
     button.disabled = false;
     button.onclick = function() {
         if (button.disabled) {
-            showNote('Please complete the verification first.', 5000);
+            showNote(MSG_CF_VERIFY, 5000);
             return;
         }
         if (window.turnstile && !window.turnstile.getResponse()) {
-            showNote('Please complete the verification first.', 5000);
+            showNote(MSG_CF_VERIFY, 5000);
             return;
         }
         invokeVMSessionOnboarding();
@@ -811,11 +813,11 @@ function attachInitOnboardingButton() {
 
     button.onclick = function() {
         if (button.disabled) {
-            showNote('Please complete the verification first.', 5000);
+            showNote(MSG_CF_VERIFY, 5000);
             return;
         }
         if (window.turnstile && !window.turnstile.getResponse()) {
-            showNote('Please complete the verification first.', 5000);
+            showNote(MSG_CF_VERIFY, 5000);
             return;
         }
         // init onboarding for the user and also send email
