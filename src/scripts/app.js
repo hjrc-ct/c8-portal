@@ -785,7 +785,7 @@ async function invokeVMSessionOnboarding(){
                 + '<br/>'
                 + 'Note:'
                 + '<br/>'
-                + 'Please allow one-to-two minutes for the VM to start.'
+                + 'Please allow few minutes (~3-5) for the VM to start.'
                 + '<br/>'
                 + 'A new browser tab opens with a VM session. If you dont see it (example - popup blocking), copy-and-paste the session URL in a new tab.'
                 + '<br/>' + '<i>When your work is complete, make sure to Log Out of VM session. The VM remains intact until the applicable access window.</i>'
