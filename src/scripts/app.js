@@ -793,11 +793,11 @@ async function invokeVMSessionOnboarding(){
                 + '<br/>'
                 + 'Note:'
                 + '<br/>'
-                + 'Please allow few minutes (~3-5) for the VM to start.'
+                + 'Slate VM takes ~30 seconds to start.'
                 + '<br/>'
                 + 'A new browser tab opens with a VM session. If you dont see it (example - popup blocking), copy-and-paste the session URL in a new tab.'
                 + '<br/>' + '<i>When your work is complete, make sure to Log Out of VM session. The VM remains intact until the applicable access window.</i>'
-                + '<br/>' + 'In the VM session window -> Top right menu -> Click Log Out (and close the browser tab) ';
+                + '<br/>';
 
             // open a new tab with session url: result.data.sessionUrl
             if (result && result.data && result.data.sessionUrl) {

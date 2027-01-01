@@ -15,92 +15,27 @@
         <section>
             <div class="copy-block" data-label="lab 9a-1">
                 <p/>
-                Q. Install tools common for the CKA lab environment.<br/>
+                Q. Slate VM comes with a pre-configured environment.<br/>
                 <br/>
                 !!! Important: Use Chrome or Edge browser for this step. Safari does not handle copy-paste properly.
                 <br/>
-                If you wish to use Safari browser, then use the command Ctrl + Cmd + Shift to open the context menu and select <i>Paste</i>. Navigation menu opens on the left side. Click on <i>view the clip-board</i>. Right click mouse pointer and past content in the text box.
+                If you wish to use Safari browser, then use the command Ctrl + Cmd + Shift (or Ctrl + Alt + Shift) to open the context menu and select <i>Paste</i>. Navigation menu opens on the left side. Click on <i>view the clip-board</i>. Right click mouse pointer and past content in the text box.
                 <br/>
                 Use the command Ctrl + Cmd + Shift again to close the navigation panel.
                 <br/>
                 It's a bit tricky with Safari.
                 <p/>
-                Click on <code>Copy</code> button (see below) to help with easy copy-paste.
+                Click on <code>Copy</code> button (see below) to run the script in one go.
                 <br/>
                 Launch a new VM session. Open a new Terminal window and paste the content.
-                <br/>
-                This will create a shell script and run the script on the VM.
-                <br/>
                 <pre id="copy-text-9a-1"><code>
-grep -cwE 'vmx|svm' /proc/cpuinfo
-<br/>
-cat << 'EOF' > install_k8s_lab_tools.sh
-#!/usr/bin/env bash
-set -euo pipefail
-
-echo "=== 1. Updating system and installing prerequisites ==="
-sudo apt-get update -y
-sudo apt-get install -y apt-transport-https ca-certificates curl gpg software-properties-common cpu-checker
-
-echo "=== 2. Installing KVM & libvirt ==="
-sudo apt-get install -y qemu-kvm libvirt-daemon-system libvirt-clients bridge-utils virtinst
-sudo systemctl enable --now libvirtd
-sudo usermod -aG libvirt,kvm "$USER"
-
-echo "=== 3. Installing Multipass (via Snap) ==="
-sudo snap install multipass
-# Optional: Configure Multipass to use libvirt driver instead of default QEMU if desired
-# sudo multipass set local.driver=libvirt
-
-echo "=== 4. Installing kubectl & kubeadm (Official Kubernetes v1.32 Repo) ==="
-PROTO="https://"
-K8S_HOST="pkgs.k8s.io"
-K8S_PATH="core:/stable:/v1.32/deb"
-K8S_URL="${PROTO}${K8S_HOST}/${K8S_PATH}"
-
-sudo mkdir -p -m 755 /etc/apt/keyrings
-curl -fsSL "${K8S_URL}/Release.key" | sudo gpg --dearmor --yes -o /etc/apt/keyrings/kubernetes-apt-keyring.gpg
-echo "deb [signed-by=/etc/apt/keyrings/kubernetes-apt-keyring.gpg] ${K8S_URL}/ /" | sudo tee /etc/apt/sources.list.d/kubernetes.list
-
-sudo apt-get update -y
-sudo apt-get install -y kubelet kubeadm kubectl
-sudo apt-mark hold kubelet kubeadm kubectl
-
-echo "=== 5. Installing Helm ==="
-HELM_SUB="raw."
-HELM_HOST="githubusercontent.com"
-HELM_PATH="helm/helm/main/scripts/get-helm-3"
-curl -fsSL "${PROTO}${HELM_SUB}${HELM_HOST}/${HELM_PATH}" | bash
-
-echo "=== 6. Verifying Installations ==="
-echo "--- KVM Check ---"
-kvm-ok || true
-echo "--- Libvirtd Status ---"
-systemctl is-active libvirtd
-echo "--- Multipass Version ---"
-multipass version
-echo "--- kubectl Version ---"
-kubectl version --client
-echo "--- kubeadm Version ---"
-kubeadm version -o short
-echo "--- Helm Version ---"
-helm version --short
-
-echo "================================================================="
-echo "Setup complete! Log out and log back in (or run 'newgrp libvirt')"
-echo "so your user group permissions for KVM/libvirt take effect."
-echo "================================================================="
-EOF
-
-chmod +x install_k8s_lab_tools.sh
-./install_k8s_lab_tools.sh
+echo 'CPU info: ' && grep -cwE 'vmx|svm' /proc/cpuinfo
+echo 'Multipass version: ' && multipass version
+echo 'Helm version: ' && helm version
+echo 'Kubectl version: ' && kubectl version --client
+echo 'Kubeadm version: ' && kubeadm version
                 </code></pre>
-                <p/>
                 <button class="copy-btn" onclick="copyToClipboard('copy-text-9a-1', '9a-1 Copied to Clipboard!')">Copy</button>
-                <p/>
-                <p>
-                    Create this shell script file on the VM. Run the script to install the common tools.
-                </p>
                 <p/>
                 <span class="answer-toggle-switch">
                     <label class="switch">
@@ -111,8 +46,20 @@ chmod +x install_k8s_lab_tools.sh
                 </span>
                 <div class="answer-text" hidden>
                     <strong>Answer:</strong>
-                    You can check the utilities post installation.
-                    <br/>
+                    <pre>
+CPU info: 
+16
+Multipass version: 
+multipass   1.17.2
+multipassd  1.17.2
+Helm version: 
+version.BuildInfo{Version:"v3.22.2", GitCommit:"408a02119ceab973b89c93f17bd2b00400dc9ae5", GitTreeState:"clean", GoVersion:"go1.26.11"}
+Kubectl version: 
+Client Version: v1.32.13
+Kustomize Version: v5.5.0
+Kubeadm version: 
+kubeadm version: &version.Info{Major:"1", Minor:"32", GitVersion:"v1.32.13", GitCommit:"6172d7357c6287643350a4fc7e048f24098f2a1b", GitTreeState:"clean", BuildDate:"2026-02-26T20:22:27Z", GoVersion:"go1.24.13", Compiler:"gc", Platform:"linux/amd64"}
+                    </pre>
                 </div>
             </div>
             
