@@ -428,6 +428,14 @@ function metadataCheck() {
 
                     buttonVMSession.disabled = false;
                     attachvmSessionOnboarding();
+
+                    // shift focus to element "turnstile-container"
+                    const turnstileContainer = document.getElementById('turnstile-container');
+                    if (turnstileContainer) {
+                        turnstileContainer.scrollIntoView({
+                            behavior: 'smooth'
+                        });
+                    }
                 }
                 const urlParams = new URLSearchParams(window.location.search);
                 if (parsed.namespace && 
