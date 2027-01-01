@@ -7,295 +7,208 @@
 </head>
 <body>    
     <main id="page-start">
-        <h2>Know Your Lab Environment</h2>
-
-        <section id="page-video">
-            <h4>🎬 Watch Before You Begin</h2>
-
-            <div class="video-card">
-                <div class="video-placeholder"
-                     data-video="https://videos-c8-labs.makelabs.in/v1/c8-k8s-labs-b-setup-lab-environment.mp4">
-                    <img
-                        src="pages/c8-k8s-view.jpeg"
-                        alt="c8-labs Lab Environment" />
-
-                    <div class="play-button">
-                        ▶
-                    </div>
-                </div>
-
-                <div class="video-table-of-content">
-                    <div class="video-toc-header">
-                        🧭 Video Timeline
-                    </div>
-                    <p class="video-introduction">
-                        In this video, you’ll see the lab architecture, GCP resources, Cloud Shell setup, Headlamp dashboard, and how to use log explorer / analytics.
-                    </p>
-                        <ul style="list-style: none;">                        
-                            <li>
-                                <span class="video-time">[00:08]</span>
-                                <br/>
-                                <span class="video-summary">
-                                    Walkthrough lab architecture diagram / GCP resources - Load balancer, Kubernetes cluster, Namespace, Headlamp etc
-                                </span>
-                            </li>
-                            <li>
-                                <span class="video-time">[02:30]</span>
-                                <br/>
-                                <span class="video-summary">
-                                    Syncronise required scripts to run the labs via Cloud Shell
-                                </span>
-                            </li>
-                            <li>
-                                <span class="video-time">[05:20]</span>
-                                <br/>
-                                <span class="video-summary">
-                                    Access to Kubernetes Dashboard via Headlamp
-                                </span>
-                            </li>
-                            <li>
-                                <span class="video-time">[08:10]</span>
-                                <br/>
-                                <span class="video-summary">
-                                    Access to GCP Log Explorer / Analytics - to view logs throughout the install steps
-                                </span>
-                            </li>
-                            <li>
-                                <span class="video-time">[08:45]</span>
-                                <br/>
-                                <span class="video-summary">Video ends</span>
-                            </li>
-                        </ul>
-                </div>
-            </div>
-        </section>
-        <hr/>
-        <section>
-        <p>
-            Now that onboarding is complete, let's review how the <b>Lab Environment</b> is setup.
-            <br/>
-            There are two broad aspects to the lab environment.
-            <ul style="list-style: none;">
-                <li>
-                    a. <b>Preconfigured setup</b>
-                    <br/>
-                    To ensure a smooth execution of labs, there are a few preconfigured items for each participant (such as external access, network plumbing, etc).
-
-                    We will not go into the details of these, as they are outside the scope of this exercise.
-                    <br/>
-                    Note: Cloudflare manages the lab domain setup and external network traffic.
-                </li>
-                <li>
-                    b. <b>GCP Resources: GKE Cluster and Cloud Shell</b>
-                    <br/>
-                    The core of the labs exercise centers around the Kubernetes cluster.
-                    <br/>
-                    Kubernetes Engine cluster <code>{{CLUSTER_NAME}}</code> is provisioned with required network configuration, storage and compute capacity.
-                    <br/>
-                    GCP project <code>{{PROJECT_ID}}</code> hosts this GKE cluster and all other associated preconfigurations.
-                    <br/>
-                </li>
-            </ul>
-        </section>
-
-        <section>
-            <div class="highlight-summary">
-            <strong>Lab Summary</strong>
-            <ul style="margin-top: 8px; margin-bottom: 0; padding-left: 20px;list-style: none;">
-                <li>
-                Each participant will have access to a dedicated namespace
-                (such as <code>jon-doe-gmail-com-c8-labs</code>) to deploy
-                Camunda self-managed app components.
-                </li>
-                <li style="margin-top: 4px;">
-                The lab instructions are primarily executed via GCP Cloud Shell. Please run all lab commands from within a single Cloud Shell terminal session.
-                </li>
-            </ul>
-            </div>
-        </section>
-
-        <section>
-            <h3>Physical Setup</h3>
-            <p>
-                Here is a summary of the physical environment. (diagram below)
-                <ul>
-                    <li>The Camunda app stack will be deployed to a specific namespace (participant specific) and consists of multiple containers</li>
-                    <li>The containers run on one of the VM nodes.</li>
-                    <li>VM nodes are running within any of the zones pertaining to a region.</li>
-                    <li>End users access the Camunda app via Cloudflare managed domain. Example: <code>https://jon-doe-gmail-com-c8-labs.makelabs.in</code></li>
-                </ul>
-                <small><sup>*</sup>Note: Cloudflare domain setup is outside the scope of the labs. It is however pre-configured for each participant.</small>
-            </p>
-            <p>
-                <em>Click on image to enlarge</em><br/>
-                <img width="900px" height="600px" src="pages/c8-k8s-view.jpeg" 
-                        alt="Physical setup" 
-                        style="cursor:pointer;" 
-                        onclick="if (this.requestFullscreen) { this.requestFullscreen(); } else if (this.webkitRequestFullscreen) { this.webkitRequestFullscreen(); } else if (this.msRequestFullscreen) { this.msRequestFullscreen(); }" />
-            </p>
-        </section>
-
-        <section>
-            <h3>GCP Cloud Shell: Sync GitHub project</h3>
-            <p>
-                Let's begin our work by launching a new GCP Cloud Shell.
-                <br/>
-                From this point on, all commands are executed in the Cloud Shell.
-                For convenience, you can use the Copy button to paste a logically grouped set of commands into Cloud Shell, or, if you prefer a slower pace with attention to detail, copy and run each command line by line.
+        <h2>Your Lab Environment</h2>
+        <section id="lab-env-2-1">
+            <div class="copy-block" data-label="lab 2-1">
                 <p/>
-                Follow the instructions carefully. There are a few places where you may need to modify the command(s) before executing the same.
+                Slate VM comes with a pre-configured environment.<br/>
                 <br/>
-                The scripts associated with this program are available in the GitHub repository.
+                !!! Important: Use Chrome or Edge browser for this step. Safari does not handle copy-paste properly.
                 <br/>
-                Let's clone the Git repository to your GCP Cloud Shell.
-            </p>
-                <div class="copy-block" data-label="bash 2-1">
-                    <p/>
-                    Git clone using below command.<br/>                    
-                    <p>
-                        <span class="alert-icon" role="img" aria-label="Important" style="margin-right:8px;">⚠️</span>
-                        Important: # Start from your home directory in Cloud Shell terminal window.
-                        <br/>
-                    </p>
-                    <pre id="copy-text-2-1"><code>
-gcloud config set project c8-labs
-<br/>
-git clone https://github.com/rchari-ml/c86-mini.git
-<br/>
-cd c86-mini
-<br/>
-git checkout c8-labs-swati 
-<br/>
-git fetch origin
-<br/>
-git pull origin c8-labs-swati
-<br/>
-sudo apt-get install google-cloud-cli-gke-gcloud-auth-plugin
-<br/>
-gke-gcloud-auth-plugin --version
-<br/>
-gcloud container clusters get-credentials {{CLUSTER_NAME}} --region {{REGION}} --project c8-labs
-                    </code></pre>
-                    <p/>
-                    <button class="copy-btn" onclick="copyToClipboard('copy-text-2-1','2-1 Copied to Clipboard!')">Copy</button>
-                    <p>
-                        !!! Note: If you see any errors such as below, please ignore the same. You may continue with the steps.
-                        <br/><br/>
-                        <span style="color: darkorange">
-                            HTTP request failed after retries: response_data={'error': {'code': 404, 'message': 'Account not found for email: some-hash-code|user-email-address', 'status': 'NOT_FOUND'}}, retryable_error=False
-                        </span>
-                    </p>
-                <p>
-                    <small>Post Command-Set Execution: Click to view screen shot - Cloud Shell init success with k8s cluster.</small>
-                    <p/>
-                    <em>Click on image to enlarge</em><br/>
-                    <img width="90px" height="64px" src="pages/img-2-1-cloud-shell-init.jpg" 
-                            alt="Project Lens UI app" 
-                            style="cursor:pointer;" 
-                            onclick="if (this.requestFullscreen) { this.requestFullscreen(); } else if (this.webkitRequestFullscreen) { this.webkitRequestFullscreen(); } else if (this.msRequestFullscreen) { this.msRequestFullscreen(); }" />
-                </p>
-                </div>            
+                If you wish to use Safari browser, then use the command Ctrl + Cmd + Shift (or Ctrl + Alt + Shift) to open the context menu and select <i>Paste</i>. Navigation menu opens on the left side. Click on <i>view the clip-board</i>. Right click mouse pointer and past content in the text box.
+                <br/>
+                Use the command Ctrl + Cmd + Shift again to close the navigation panel.
+                <br/>
+                It's a bit tricky with Safari.
+                <p/>
+                Click on <code>Copy</code> button (see below) to run the script in one go.
+                <br/>
+                Launch a new VM session. Open a new Terminal window and paste the content.
+                <pre id="copy-text-2-1"><code>
+echo 'CPU info: ' && grep -cwE 'vmx|svm' /proc/cpuinfo
+echo 'Multipass version: ' && multipass version
+echo 'Helm version: ' && helm version
+echo 'Kubectl version: ' && kubectl version --client
+echo 'Kubeadm version: ' && kubeadm version
+                </code></pre>
+                <button class="copy-btn" onclick="copyToClipboard('copy-text-2-1', '2-1 Copied to Clipboard!')">Copy</button>
+                <p/>
+
+                    <pre>
+CPU info: 
+16
+Multipass version: 
+multipass   1.17.2
+multipassd  1.17.2
+Helm version: 
+version.BuildInfo{Version:"v3.22.2", GitCommit:"408a02119ceab973b89c93f17bd2b00400dc9ae5", GitTreeState:"clean", GoVersion:"go1.26.11"}
+Kubectl version: 
+Client Version: v1.32.13
+Kustomize Version: v5.5.0
+Kubeadm version: 
+kubeadm version: &version.Info{Major:"1", Minor:"32", GitVersion:"v1.32.13", GitCommit:"6172d7357c6287643350a4fc7e048f24098f2a1b", GitTreeState:"clean", BuildDate:"2026-02-26T20:22:27Z", GoVersion:"go1.24.13", Compiler:"gc", Platform:"linux/amd64"}
+                    </pre>
+            </div>
+            
         </section>
 
-        <hr/>
+        <p><hr/></p>
 
-        <section>
-            <h3>Kubernetes Dashboard for Resources Visualisation</h3>
-            <p>
-                Headlamp provides a web-based interface for visualizing and managing Kubernetes resources. During the labs, you'll use it to explore namespaces, workloads, services, pods, and other Kubernetes objects.
-                </b>
-                <br/>
-                The webapp requires a token for user authentication. Use the command below to generate the token.
-                <br/>
-                <br/>
+        <section id="lab-env-2-2">
 
-                <div class="copy-block" data-label="bash 2-2">
-                    <p/>
-                    <pre id="copy-text-2-2"><code>
-export UNAMESPACE={{UNAMESPACE}}
-<br/>
-kubectl create token headlamp-svc-acct -n ${UNAMESPACE}
-</code></pre>
+            <div class="copy-block" data-label="lab 2-2">
                 <p/>
+                Launch the 3 Ubuntu VMs.<br/>
+                <br/>
+                <pre id="copy-text-2-2"><code>
+multipass launch 24.04 --name control-plane --cpus 2 --memory 4G --disk 20G
+multipass launch 24.04 --name worker-1 --cpus 2 --memory 2G --disk 15G
+multipass launch 24.04 --name worker-2 --cpus 2 --memory 2G --disk 15G
+                </code></pre>
                 <button class="copy-btn" onclick="copyToClipboard('copy-text-2-2', '2-2 Copied to Clipboard!')">Copy</button>
-                <p>
-                    <ul>
-                        <li>
-                            Open in a new tab: <a href="https://dashboard-c8-labs.makelabs.in" target="_blank">Kubernetes Dashboard</a>
-                        </li>
-                        <li>
-                            Click on <code>Cluster Settings</code> => Add your namespace under <code>Allowed namespaces</code>
-                        </li>
-                        <li>
-                            Return to login page (click on <code>Go to Cluster</code>)
-                        </li>
-                        <li>
-                            Copy-paste the token from the previous step and submit.
-                        </li>
-                        <li>
-                            You are now on home page of Headlamp.
-                            <br/>Click on Clusters main => Namespaces list => click on your namespace
-                            <br/>
-                            <br/>Expected Result: Your namespace shows status <code>Active</code>
-                        </li>
-                    </ul>
-                </p>
-                <p>
-                    <small>Post Command-Set Execution (a): Click to view screen shot - Headlamp Sign In</small><br/>
-                    <em>Click on image to enlarge</em><br/>
-                    <img width="90px" height="64px" src="pages/img-2-2-project-lens-app-view.jpg" 
-                            alt="Headlamp UI app" 
-                            style="cursor:pointer;" 
-                            onclick="if (this.requestFullscreen) { this.requestFullscreen(); } else if (this.webkitRequestFullscreen) { this.webkitRequestFullscreen(); } else if (this.msRequestFullscreen) { this.msRequestFullscreen(); }" />
-
-                    <br/><br/>
-
-                    <small>
-                        Post Command-Set Execution (b): Click to view screen shot - Headlamp kubeconfig - Add your namespace.
-                        <br/>
-                    </small><br/>
-                    <em>Click on image to enlarge</em><br/>
-                    <img width="90px" height="64px" src="pages/img-2-2-project-lens-app-with-ns.jpg" 
-                            alt="Headlamp UI - Add your Namespace" 
-                            style="cursor:pointer;" 
-                            onclick="if (this.requestFullscreen) { this.requestFullscreen(); } else if (this.webkitRequestFullscreen) { this.webkitRequestFullscreen(); } else if (this.msRequestFullscreen) { this.msRequestFullscreen(); }" />
-                    <br/><br/>
-                    <small>
-                        Post Command-Set Execution (c): Click to view screen shot - Headlamp kubeconfig - Namespace is active !!
-                        <br/>
-                    </small><br/>
-                    <em>Click on image to enlarge</em><br/>
-                            <img src="pages/img-2-2-headlamp-ns-is-active.jpg"
-                                 width="90px" height="64px" src="pages/img-2-2-project-lens-app-view.jpg" 
-                                 alt="Headlamp UI app - Namespace is active" 
-                                 style="cursor:pointer;" 
-                                 onclick="if (this.requestFullscreen) { this.requestFullscreen(); } else if (this.webkitRequestFullscreen) { this.webkitRequestFullscreen(); } else if (this.msRequestFullscreen) { this.msRequestFullscreen(); }" />
-
-                </p>
-                </div>                
-                
-            </p>
-        </section>
-        <hr/>
-        <section>
-            <h3>Observability / Log Analytics</h3>
-            <p>
-                <div class="copy-block" data-label="bash 2-3">
-                    <p/>
-# Open this URL to view Log Analytics - make sure you sign-in to GCP console
-<br/>
-# Use this as a starting point and customise your query based on the debug scenario
-                    <pre id="copy-text-2-3"><code>
-<br/>
-https://console.cloud.google.com/logs/query;query=severity%3E%3DDEFAULT;storageScope=storage,projects%2F{{PROJECT_ID}}%2Flocations%2Fasia-south2%2Fbuckets%2Fc8-labs-training%2Fviews%2F_AllLogs;query=resource.type%3D%22k8s_container%22%0Aresource.labels.cluster_name%3D%22{{CLUSTER_NAME}}%22%0Aresource.labels.namespace_name%3D%22{{UNAMESPACE}}%22%0Aseverity%3E%3DDEFAULT;cursorTimestamp={{TODAY_TIMESTAMP}};duration=PT30M?project={{PROJECT_ID}}
-<br/>
-</code></pre>
                 <p/>
-                <button class="copy-btn" onclick="copyToClipboard('copy-text-2-3', '2-3 Copied to Clipboard!')">Copy</button>
-            </p>
+
+                    <pre>
+# Check current VM states
+multipass list
+                    </pre>
+            </div>
+
         </section>
-        <hr/>
-        <p><a class="next-page-marker" onclick="loadCoursePart(3, 'page-start');">Next: Landing Page</a></p>
+
+        <p><hr/></p>
+
+        <section id="lab-env-2-3">
+
+            <div class="copy-block" data-label="lab 2-3">
+                <p/>
+                Install Containerd & Kubernetes v1.32 on All 3 Nodes
+                <br/>
+                <br/>
+                <pre id="copy-text-2-3"><code>
+for NODE in control-plane worker-1 worker-2; do
+  echo "=== Configuring $NODE ==="
+  multipass exec $NODE -- bash -c '
+    sudo swapoff -a
+    cat <<EOF | sudo tee /etc/modules-load.d/k8s.conf
+overlay
+br_netfilter
+EOF
+    sudo modprobe overlay
+    sudo modprobe br_netfilter
+
+    cat <<EOF | sudo tee /etc/sysctl.d/k8s.conf
+net.bridge.bridge-nf-call-iptables  = 1
+net.bridge.bridge-nf-call-ip6tables = 1
+net.ipv4.ip_forward                 = 1
+EOF
+    sudo sysctl --system >/dev/null
+
+    sudo apt-get update && sudo apt-get install -y containerd apt-transport-https ca-certificates curl gpg
+    sudo mkdir -p /etc/containerd
+    containerd config default | sudo tee /etc/containerd/config.toml >/dev/null
+    sudo sed -i "s/SystemdCgroup = false/SystemdCgroup = true/" /etc/containerd/config.toml
+    sudo systemctl restart containerd
+
+    sudo mkdir -p -m 755 /etc/apt/keyrings
+    curl -fsSL https://pkgs.k8s.io/core:/stable:/v1.32/deb/Release.key | sudo gpg --dearmor -o /etc/apt/keyrings/kubernetes-apt-keyring.gpg
+    echo "deb [signed-by=/etc/apt/keyrings/kubernetes-apt-keyring.gpg] https://pkgs.k8s.io/core:/stable:/v1.32/deb/ /" | sudo tee /etc/apt/sources.list.d/kubernetes.list
+    sudo apt-get update
+    sudo apt-get install -y kubelet kubeadm kubectl
+    sudo apt-mark hold kubelet kubeadm kubectl
+  '
+done
+                </code></pre>
+                <button class="copy-btn" onclick="copyToClipboard('copy-text-2-3', '2-3 Copied to Clipboard!')">Copy</button>
+                <p/>
+
+                    <pre>
+# Check current VM states
+multipass list
+                    </pre>
+            </div>
+
+        </section>
+
+        <p><hr/></p>
+
+        <section id="lab-env-2-4">
+
+            <div class="copy-block" data-label="lab 2-4">
+                <p/>
+                Initialize the Control Plane & Install Flannel CNI
+                <br/>
+                <br/>
+                <pre id="copy-text-2-4"><code>
+for NODE in control-plane worker-1 worker-2; do
+  multipass exec $NODE -- bash -c '
+    printf "overlay\nbr_netfilter\n" | sudo tee /etc/modules-load.d/k8s.conf
+    sudo modprobe overlay
+    sudo modprobe br_netfilter
+    printf "net.bridge.bridge-nf-call-iptables = 1\nnet.bridge.bridge-nf-call-ip6tables = 1\nnet.ipv4.ip_forward = 1\n" | sudo tee /etc/sysctl.d/k8s.conf
+    sudo sysctl -p /etc/sysctl.d/k8s.conf
+  '
+done
+
+multipass exec control-plane -- sudo kubeadm init --pod-network-cidr=10.244.0.0/16
+
+multipass exec control-plane -- bash -c '
+  mkdir -p $HOME/.kube
+  sudo cp -i /etc/kubernetes/admin.conf $HOME/.kube/config
+  sudo chown $(id -u):$(id -g) $HOME/.kube/config
+'
+
+multipass exec control-plane -- kubectl apply -f https://github.com/flannel-io/flannel/releases/latest/download/kube-flannel.yml
+
+                </code></pre>
+                <button class="copy-btn" onclick="copyToClipboard('copy-text-2-4', '2-4 Copied to Clipboard!')">Copy</button>
+                <p/>
+
+                    <pre>
+# Check current VM states
+multipass list
+                    </pre>
+            </div>
+
+        </section>
+
+        <p><hr/></p>
+
+        <section id="lab-env-2-5">
+
+            <div class="copy-block" data-label="lab 2-5">
+                <p/>
+                Join Both Worker Nodes & Configure Host kubectl
+                <br/>
+                <br/>
+                <pre id="copy-text-2-5"><code>
+JOIN_CMD=$(multipass exec control-plane -- kubeadm token create --print-join-command)
+
+multipass exec worker-1 -- sudo $JOIN_CMD
+multipass exec worker-2 -- sudo $JOIN_CMD
+
+# Copy kubeconfig to the main host VM so kubectl works directly
+mkdir -p ~/.kube
+multipass exec control-plane -- cat /home/ubuntu/.kube/config > ~/.kube/config
+
+# Wait ~30 seconds for Flannel pods to start, then verify
+kubectl get nodes -o wide
+                </code></pre>
+                <button class="copy-btn" onclick="copyToClipboard('copy-text-2-5', '2-5 Copied to Clipboard!')">Copy</button>
+                <p/>
+
+                    <pre>
+# Wait until all 3 nodes show Ready status. It may take a minute or two for the Flannel pods to start and for the worker nodes to become Ready.
+kubectl get nodes -o wide
+kubectl get pods -A
+                    </pre>
+            </div>
+
+        </section>
+
+        <p><hr/></p>        
+
+        <p><a class="next-page-marker" onclick="loadCoursePart('9a', 'page-start');">Next: Lab Exercise 9a</a></p>
         <hr/>
     </main>
     

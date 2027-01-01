@@ -13,27 +13,25 @@
             <br/>
         </p>
         <section>
+
+            <!-- Lab 9a-1 -->
             <div class="copy-block" data-label="lab 9a-1">
                 <p/>
-                Q. Slate VM comes with a pre-configured environment.<br/>
+                Q. Verify your 3-node Kubernetes cluster, deploy an Nginx workload across the worker nodes, and safely drain a worker node for maintenance.<br/>
                 <br/>
-                !!! Important: Use Chrome or Edge browser for this step. Safari does not handle copy-paste properly.
-                <br/>
-                If you wish to use Safari browser, then use the command Ctrl + Cmd + Shift (or Ctrl + Alt + Shift) to open the context menu and select <i>Paste</i>. Navigation menu opens on the left side. Click on <i>view the clip-board</i>. Right click mouse pointer and past content in the text box.
-                <br/>
-                Use the command Ctrl + Cmd + Shift again to close the navigation panel.
-                <br/>
-                It's a bit tricky with Safari.
-                <p/>
-                Click on <code>Copy</code> button (see below) to run the script in one go.
-                <br/>
-                Launch a new VM session. Open a new Terminal window and paste the content.
+                Click on the <code>Copy</code> button below to run the lab steps in your Slate terminal.
                 <pre id="copy-text-9a-1"><code>
-echo 'CPU info: ' && grep -cwE 'vmx|svm' /proc/cpuinfo
-echo 'Multipass version: ' && multipass version
-echo 'Helm version: ' && helm version
-echo 'Kubectl version: ' && kubectl version --client
-echo 'Kubeadm version: ' && kubeadm version
+kubectl get nodes -o wide
+kubectl create deployment web-app --image=nginx:alpine --replicas=4
+kubectl rollout status deployment/web-app
+kubectl get pods -l app=web-app -o wide
+WORKER_NODE=$(kubectl get nodes --no-headers | awk '!/control-plane/ {print $1; exit}')
+echo "Draining node: $WORKER_NODE"
+kubectl drain $WORKER_NODE --ignore-daemonsets --delete-emptydir-data
+kubectl get nodes
+kubectl get pods -l app=web-app -o wide
+kubectl uncordon $WORKER_NODE
+kubectl get nodes
                 </code></pre>
                 <button class="copy-btn" onclick="copyToClipboard('copy-text-9a-1', '9a-1 Copied to Clipboard!')">Copy</button>
                 <p/>
@@ -47,22 +45,30 @@ echo 'Kubeadm version: ' && kubeadm version
                 <div class="answer-text" hidden>
                     <strong>Answer:</strong>
                     <pre>
-CPU info: 
-16
-Multipass version: 
-multipass   1.17.2
-multipassd  1.17.2
-Helm version: 
-version.BuildInfo{Version:"v3.22.2", GitCommit:"408a02119ceab973b89c93f17bd2b00400dc9ae5", GitTreeState:"clean", GoVersion:"go1.26.11"}
-Kubectl version: 
-Client Version: v1.32.13
-Kustomize Version: v5.5.0
-Kubeadm version: 
-kubeadm version: &version.Info{Major:"1", Minor:"32", GitVersion:"v1.32.13", GitCommit:"6172d7357c6287643350a4fc7e048f24098f2a1b", GitTreeState:"clean", BuildDate:"2026-02-26T20:22:27Z", GoVersion:"go1.24.13", Compiler:"gc", Platform:"linux/amd64"}
+# 1. All 3 nodes (1 control-plane + 2 workers) should initially show Ready:
+NAME            STATUS   ROLES           AGE   VERSION
+control-plane   Ready    control-plane   10m   v1.32.13
+worker-1        Ready    &lt;none&gt;          8m    v1.32.13
+worker-2        Ready    &lt;none&gt;          8m    v1.32.13
+
+# 2. During drain, worker-1 changes to Ready,SchedulingDisabled and all 4 web-app pods reschedule onto worker-2:
+NAME            STATUS                     ROLES           AGE   VERSION
+control-plane   Ready                      control-plane   11m   v1.32.13
+worker-1        Ready,SchedulingDisabled   &lt;none&gt;          9m    v1.32.13
+worker-2        Ready                      &lt;none&gt;          9m    v1.32.13
+
+# 3. After uncordon, worker-1 returns to Ready:
+NAME            STATUS   ROLES           AGE   VERSION
+control-plane   Ready    control-plane   12m   v1.32.13
+worker-1        Ready    &lt;none&gt;          10m   v1.32.13
+worker-2        Ready    &lt;none&gt;          10m   v1.32.13
+
+# Cleanup command (optional):
+kubectl delete deployment web-app
                     </pre>
                 </div>
             </div>
-            
+
             <p><hr/></p>
 
         </section>
