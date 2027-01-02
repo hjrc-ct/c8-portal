@@ -46,6 +46,36 @@ function getQueryParam(name) {
     return params.get(name);
 }
 
+// Apache Guacamole session URL. Lets load main content part of HTML with the session URL / vm gui rendering.
+const loadVMSession = (sessionUrl) => {
+    const mainContent = document.getElementById('main-content');
+    let parsedUrl;
+
+    try {
+        parsedUrl = new URL(sessionUrl);
+    } catch {
+        showNote('Invalid VM session URL.', 9000);
+        return false;
+    }
+
+    if (parsedUrl.protocol !== 'https:' || parsedUrl.hostname !== 'slate-access.makelabs.in') {
+        showNote('Untrusted VM session URL.', 9000);
+        return false;
+    }
+
+    const iframe = document.createElement('iframe');
+    iframe.id = 'vm-session';
+    iframe.title = 'Slate VM Session';
+    iframe.src = parsedUrl.href;
+    iframe.style.width = '100%';
+    iframe.style.height = '80vh';
+    iframe.style.border = '0';
+    iframe.allow = 'fullscreen; clipboard-read; clipboard-write';
+
+    mainContent.replaceChildren(iframe);
+    return true;
+};
+
 const loadCoursePart = (part, specificView) => {
     console.log('Domain name is ' + domainName);
     console.log('page # is ' + part);
@@ -786,7 +816,7 @@ async function invokeVMSessionOnboarding(){
         })
         .then(result => {
             console.log('Slate VM Session API response:', result);
-            showNote('Slate VM Session API invoked successfully. Opens new tab with VM session.', 4000 );
+            showNote('Slate VM Session API invoked successfully. Loading VM session.', 4000 );
 
             codeBlock.innerHTML = 'VM service status: ' + result.status + ' / ' + result.message
                 + '<br/>VM info ' + escapeHtml(JSON.stringify(result.data, null, 2))
@@ -795,15 +825,20 @@ async function invokeVMSessionOnboarding(){
                 + '<br/>'
                 + 'Slate VM takes ~30 seconds to start.'
                 + '<br/>'
-                + 'A new browser tab opens with a VM session. If you dont see it (example - popup blocking), copy-and-paste the session URL in a new tab.'
+                + 'The VM session will open in this browser tab.'
                 + '<br/>' + '<i>When your work is complete, make sure to Log Out of VM session. The VM remains intact until the applicable access window.</i>'
                 + '<br/>';
 
-            // open a new tab with session url: result.data.sessionUrl
-            if (result && result.data && result.data.sessionUrl) {
-                const tab = window.open(result.data.sessionUrl, '_blank', 'noopener,noreferrer');
-                
-            }
+            // Render the VM session in the main content area.
+            if (result?.data?.sessionUrl) {
+                const loaded = loadVMSession(result.data.sessionUrl);
+
+                if (!loaded) {
+                    showNote('Unable to embed the VM session. Opening a new tab.', 4000);
+                    window.open(result.data.sessionUrl, '_blank', 'noopener,noreferrer');
+                }
+            }            
+
         })
         .catch(error => {
             console.error('Failed to invoke Slate Session API:', error);
