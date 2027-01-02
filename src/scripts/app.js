@@ -68,11 +68,30 @@ const loadVMSession = (sessionUrl) => {
     iframe.title = 'Slate VM Session';
     iframe.src = parsedUrl.href;
     iframe.style.width = '100%';
-    iframe.style.height = '80vh';
     iframe.style.border = '0';
+    iframe.style.display = 'block';
+    iframe.style.minHeight = '480px';
     iframe.allow = 'fullscreen; clipboard-read; clipboard-write';
 
     mainContent.replaceChildren(iframe);
+
+    if (window.vmSessionResizeHandler) {
+        window.removeEventListener('resize', window.vmSessionResizeHandler);
+        window.visualViewport?.removeEventListener('resize', window.vmSessionResizeHandler);
+    }
+
+    window.vmSessionResizeHandler = () => {
+        const viewport = window.visualViewport;
+        const viewportHeight = viewport ? viewport.height : window.innerHeight;
+        const viewportTop = viewport ? viewport.offsetTop : 0;
+        const availableHeight = viewportHeight - (iframe.getBoundingClientRect().top - viewportTop) - 12;
+
+        iframe.style.height = `${Math.max(480, Math.floor(availableHeight))}px`;
+    };
+
+    window.addEventListener('resize', window.vmSessionResizeHandler);
+    window.visualViewport?.addEventListener('resize', window.vmSessionResizeHandler);
+    requestAnimationFrame(window.vmSessionResizeHandler);
     return true;
 };
 
