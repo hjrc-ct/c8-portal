@@ -342,6 +342,39 @@ section small {
     
 }
 
+.vm-session-option {
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+    width: fit-content;
+    max-width: 100%;
+    margin: 2px 0 10px;
+    cursor: pointer;
+}
+
+.vm-session-option input {
+    margin-top: 3px;
+    flex-shrink: 0;
+}
+
+.vm-session-option-text {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+}
+
+.vm-session-option-text strong {
+    color: #0d5f8a;
+    font-size: 0.95rem;
+    line-height: 1.25;
+}
+
+.vm-session-option-text small {
+    color: #64748b;
+    font-size: 0.82rem;
+    line-height: 1.35;
+}
+
 .quick-links {
     display: flex;
     flex-wrap: wrap;

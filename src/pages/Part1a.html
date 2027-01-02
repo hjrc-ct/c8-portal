@@ -52,9 +52,20 @@
                 <p/>
                 <button class="copy-btn" onclick="copyToClipboard('copy-text-1a-1', '1a-1 Copied to Clipboard!')">Copy</button>
             </div>
-
+            <br/>
+            <hr/>
             <p>
-                Participant can open a new session with the assigned Slate VM.<br/>
+                Open a new session with the assigned Slate VM.<br/><br/>
+                <!-- add checkbox if user prefers to open vm session in a separate tab. for better ux. -->
+                <label class="vm-session-option">
+                    <input type="checkbox" id="openInNewTab" checked>
+                    <span class="vm-session-option-text">
+                        <strong>Open in a separate tab</strong>
+                        <small>By default, the VM session will open in a new tab for a distraction-free interaction.</small>
+                        <small>Uncheck to open in the current tab.</small>
+                    </span>
+                </label>
+                <br/>
                 <button id="vmSessionOnboarding" class="btn" disabled>Open Session with VM</button>
                 <p/>
                 <div class="copy-block" data-label="note 1a-2">

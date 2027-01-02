@@ -48,6 +48,7 @@ function getQueryParam(name) {
 
 // Apache Guacamole session URL. Lets load main content part of HTML with the session URL / vm gui rendering.
 const loadVMSession = (sessionUrl) => {
+
     const mainContent = document.getElementById('main-content');
     let parsedUrl;
 
@@ -72,8 +73,18 @@ const loadVMSession = (sessionUrl) => {
     iframe.style.display = 'block';
     iframe.style.minHeight = '480px';
     iframe.allow = 'fullscreen; clipboard-read; clipboard-write';
+    iframe.tabIndex = 0;
 
     mainContent.replaceChildren(iframe);
+
+    iframe.addEventListener('load', () => {
+        iframe.focus();
+    });
+
+    mainContent.addEventListener('click', () => {
+        iframe.focus();
+    }, { once: true });
+    requestAnimationFrame(() => iframe.focus());
 
     if (window.vmSessionResizeHandler) {
         window.removeEventListener('resize', window.vmSessionResizeHandler);
@@ -850,12 +861,20 @@ async function invokeVMSessionOnboarding(){
 
             // Render the VM session in the main content area.
             if (result?.data?.sessionUrl) {
-                const loaded = loadVMSession(result.data.sessionUrl);
-
-                if (!loaded) {
-                    showNote('Unable to embed the VM session. Opening a new tab.', 4000);
+                const openInNewTabCheckbox = document.getElementById('openInNewTab');
+                if (openInNewTabCheckbox?.checked) {
                     window.open(result.data.sessionUrl, '_blank', 'noopener,noreferrer');
+                } else {
+                    // Embed the VM session in the current page
+                    const loaded = loadVMSession(result.data.sessionUrl);
+
+                    // if it fails for any reason, then open in new tab
+                    if (!loaded) {
+                        showNote('Unable to embed the VM session. Opening a new tab.', 4000);
+                        window.open(result.data.sessionUrl, '_blank', 'noopener,noreferrer');
+                    }
                 }
+
             }            
 
         })
